@@ -1,12 +1,15 @@
 from flask import Flask, request, jsonify
 from linkedin_api import Linkedin
+import utils.transport
+import utils.session
 # from waitress import serve
 
 # Initialize Flask app
 app = Flask(__name__)
 
 # Initialize LinkedIn API with your credentials
-api = Linkedin("ratheepranjal449@gmail.com","Welcome@2?")
+api = Linkedin('ratheepranjal449@gmail.com', 'Welcome@2?')
+
 # Create an endpoint to get the company details
 @app.route('/get_company_details', methods=['POST'])
 def get_company_details() -> tuple:
